@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anand Prajapati 2.0 Tools — All Your Document Tools. One Powerful Platform.</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="/" class="brand">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#2563EB"/>
+          <path d="M12 10H23L29 16V30C29 31.1 28.1 32 27 32H12C10.9 32 10 31.1 10 30V12C10 10.9 10.9 10 12 10Z" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M22 10V17H29" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="13" y="27" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="9">AP</text>
+        </svg>
+        <div>
+          <span class="brand-title">Anand Prajapati 2.0 Tools</span>
+          <span class="brand-sub">All Your Document Tools. One Powerful Platform.</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-sm" id="privacy-btn">🔒 Privacy &amp; Security</button>
+        <button class="btn btn-sm" id="theme-toggle">🌙 Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>All Your Document Tools. One Powerful Platform.</h1>
+    <p>Convert, edit, organise, OCR, sign, redact, and secure PDFs, images, and Office documents—with zero watermarks, zero daily limits, zero ads, and zero account sign-ups.</p>
+    <div class="badges">
+      <span class="badge">✓ 100% Free Personal Use</span>
+      <span class="badge">✓ Unlimited Conversions</span>
+      <span class="badge">✓ Auto-Deleted Temp Files</span>
+      <span class="badge">✓ Content-Stream PDF Editor</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="tool-search" class="search-input" type="search" placeholder="Search 30+ tools (e.g. Merge, OCR, PDF to Word, Redact, Edit PDF)...">
+    </div>
+  </section>
+
+  <nav class="categories" id="categories-bar" aria-label="Tool Categories"></nav>
+  <main class="main-container" id="tools-container"></main>
+
+  <!-- Tool Modal -->
+  <div class="modal-backdrop" id="tool-modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modal-title">Tool</div>
+          <div style="font-size:0.86rem;color:var(--text-muted);" id="modal-desc"></div>
+        </div>
+        <button class="btn btn-sm" id="modal-close">✕</button>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <div style="font-size:1.8rem;margin-bottom:6px;">📤</div>
+        <div style="font-weight:700;">Drag &amp; drop files here or click to browse</div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-top:4px;">Files are processed ephemerally and deleted immediately after download.</div>
+        <input id="file-input" type="file" hidden>
+      </div>
+
+      <div class="file-list" id="file-list"></div>
+      <div id="tool-special"></div>
+      <div id="tool-fields"></div>
+
+      <div class="progress-wrap" id="progress-wrap">
+        <div style="font-size:0.8rem;font-weight:600;margin-bottom:4px;" id="progress-label">Processing...</div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+        <button class="btn btn-primary" id="run-tool-btn">Process &amp; Download</button>
+      </div>
+
+      <div class="result-box" id="result-box">
+        <div>
+          <strong style="color:var(--success);">✓ Ready:</strong>
+          <span id="result-filename" style="font-size:0.88rem;"></span>
+        </div>
+        <a id="download-link" class="btn btn-primary btn-sm" href="#" download>⬇ Download File</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Modal -->
+  <div class="modal-backdrop" id="privacy-modal">
+    <div class="modal" style="max-width:600px;">
+      <div class="modal-header">
+        <div class="modal-title">🔒 Privacy, Security &amp; File Retention</div>
+        <button class="btn btn-sm" id="privacy-close">✕</button>
+      </div>
+      <div style="font-size:0.9rem;display:flex;flex-direction:column;gap:10px;color:var(--text-muted);">
+        <p><strong style="color:var(--text);">No Permanent Storage:</strong> Every uploaded document is placed in a unique isolated temporary directory and automatically deleted immediately after your processed file is streamed back.</p>
+        <p><strong style="color:var(--text);">No AI Training &amp; No Sharing:</strong> Your files are never used for AI model training, analytics, or shared with any third party.</p>
+        <p><strong style="color:var(--text);">Validation &amp; Isolation:</strong> File headers, extensions, and filenames are sanitized; LibreOffice and Ghostscript run in isolated temporary user profiles with strict execution timeouts.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced PDF Editor Workspace -->
+  <div class="editor-workspace" id="editor-workspace">
+    <div class="editor-topbar">
+      <div class="editor-toolbar-group">
+        <strong>✏️ Advanced PDF Editor</strong>
+        <span id="editor-status-note" style="font-size:0.78rem;color:var(--text-muted);"></span>
+      </div>
+      <div class="editor-toolbar-group">
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('select')">🖱️ Select</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('text')">T Text</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('image')">🖼️ Image</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('rect')">▭ Rect</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('circle')">◯ Circle</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('line')">╱ Line</button>
+        <button class="btn btn-sm" onclick="window.APEditor.setTool('arrow')">➔ Arrow</button>
+        <button class="btn btn-sm" onclick="window.APEditor.openFindReplace()">🔎 Find &amp; Replace</button>
+        <button class="btn btn-sm" onclick="window.APEditor.undo()" title="Ctrl+Z">↶ Undo</button>
+        <button class="btn btn-sm" onclick="window.APEditor.redo()" title="Ctrl+Y">↷ Redo</button>
+        <button class="btn btn-sm" onclick="window.APEditor.zoomOut()">−</button>
+        <span id="editor-zoom-label" style="font-size:0.8rem;font-weight:700;">115%</span>
+        <button class="btn btn-sm" onclick="window.APEditor.zoomIn()">+</button>
+        <button class="btn btn-sm" onclick="window.APEditor.toggleFullscreen()">⛶</button>
+        <button class="btn btn-primary btn-sm" onclick="window.APEditor.exportPdf()">⬇ Export PDF</button>
+        <button class="btn btn-sm" onclick="window.APEditor.closeEditor()">✕ Exit</button>
+      </div>
+      <input type="file" id="editor-image-input" accept="image/*" hidden>
+    </div>
+    <div class="editor-body">
+      <aside class="editor-thumbs" id="editor-thumbs"></aside>
+      <div class="editor-canvas-wrap">
+        <div class="editor-canvas-stage" id="editor-stage">
+          <canvas id="editor-canvas"></canvas>
+        </div>
+      </div>
+      <aside class="editor-props" id="editor-props"></aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/js/tools-registry.js"></script>
+  <script src="/static/js/editor.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  ap-tools:
+    build: .
+    container_name: anand-prajapati-tools
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
